@@ -17,3 +17,21 @@ Nếu dùng Lazy:
     Chỉ load khi cần
     
     Tối ưu
+
+### 3. Sơ đồ luồng session.save(prescription)
+
+Prescription (cha) -> List<PrescriptionDetail> (con) 
+
+-> Hibernate xử lí:
+1. Nhận prescription
+2. Thấy cascade = all
+3. duyệt detail
+4. insert prescription
+5. insert detail
+
+-> Database:
+- prescriptions id = 1
+
+prescription_details
+- id = 1, prescription_id = 1
+- id = 2, prescription_id = 2
